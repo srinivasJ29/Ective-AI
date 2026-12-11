@@ -1,0 +1,14 @@
+# Compiled Java artifacts
+out/
+out-test/
+*.class
+
+# Local runtime audit logs, quarantine vault, and demo sandbox
+.ective/
+demo-sandbox/
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

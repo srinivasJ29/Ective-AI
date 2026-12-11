@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECTIVE AI — Security Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <div class="wordmark">ECTIVE AI</div>
+          <div class="tagline">THINK LOCALLY • DETECT INTELLIGENTLY • PROTECT CONTINUOUSLY</div>
+        </div>
+      </div>
+
+      <div class="status-pills">
+        <span class="pill pill-lime" id="privacy-pill">LOCAL-FIRST • NO CLOUD</span>
+        <span class="pill pill-cobalt" id="watch-pill">CONNECTING...</span>
+      </div>
+    </header>
+
+    <section class="pipeline-bar" aria-label="Ective AI Operational Stages">
+      <div class="stage"><span>01</span> OBSERVE</div>
+      <div class="stage-arrow">→</div>
+      <div class="stage"><span>02</span> ANALYZE</div>
+      <div class="stage-arrow">→</div>
+      <div class="stage"><span>03</span> DETECT</div>
+      <div class="stage-arrow">→</div>
+      <div class="stage"><span>04</span> REASON</div>
+      <div class="stage-arrow">→</div>
+      <div class="stage"><span>05</span> RESPOND</div>
+      <div class="stage-arrow">→</div>
+      <div class="stage"><span>06</span> RECOVER</div>
+    </section>
+
+    <section class="metrics-grid">
+      <article class="metric-card">
+        <div class="metric-label">WATCHED FOLDERS</div>
+        <div class="metric-value" id="m-watched">0</div>
+        <div class="metric-sub">Ective Watch active sensors</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">OBSERVED EVENTS</div>
+        <div class="metric-value" id="m-events">0</div>
+        <div class="metric-sub">Local audit log entries</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">PENDING DECISIONS</div>
+        <div class="metric-value amber" id="m-pending">0</div>
+        <div class="metric-sub">Suspicious items awaiting review</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">SHIELD CONTAINED</div>
+        <div class="metric-value lime" id="m-quarantine">0</div>
+        <div class="metric-sub">Isolated with restore metadata</div>
+      </article>
+    </section>
+
+    <section class="scan-panel card">
+      <div class="card-header">
+        <h2>ON-DEMAND INSPECTION</h2>
+        <span class="muted">Runs all 6 stages locally without uploading files</span>
+      </div>
+      <form id="scan-form" class="scan-form">
+        <input id="scan-path" type="text" placeholder="Enter local file or folder path to inspect (e.g. demo-sandbox or C:\Users\...)" required />
+        <button type="submit" class="btn btn-primary">SCAN TARGET</button>
+      </form>
+      <div id="scan-feedback" class="feedback"></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="events">Events &amp; Brain</button>
+      <button class="tab" data-tab="quarantine">Ective Shield Vault</button>
+      <button class="tab" data-tab="processes">Process Watch</button>
+      <button class="tab" data-tab="policy">Security Policy</button>
+    </nav>
+
+    <main>
+      <section id="tab-events" class="tab-panel active">
+        <div id="pending-container"></div>
+        <div class="card">
+          <div class="card-header">
+            <h2>SECURITY EVENT STREAM</h2>
+            <button class="btn btn-ghost" id="refresh-btn">REFRESH</button>
+          </div>
+          <div id="events-list" class="stack"></div>
+        </div>
+      </section>
+
+      <section id="tab-quarantine" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>ECTIVE SHIELD — QUARANTINE &amp; RECOVERY</h2>
+            <span class="muted">Reversible isolation with SHA-256 verification</span>
+          </div>
+          <div id="quarantine-list" class="stack"></div>
+        </div>
+      </section>
+
+      <section id="tab-processes" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>ECTIVE WATCH — LIVE PROCESSES</h2>
+            <button class="btn btn-ghost" id="refresh-procs-btn">REFRESH PROCESSES</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>PID</th>
+                  <th>STATUS</th>
+                  <th>USER</th>
+                  <th>COMMAND</th>
+                </tr>
+              </thead>
+              <tbody id="processes-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-policy" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>USER-CONTROLLED SECURITY POLICY</h2>
+            <span class="muted">You stay in control of thresholds, watched paths, and containment</span>
+          </div>
+          <form id="policy-form" class="policy-grid">
+            <label>
+              Notify User Threshold (0–100)
+              <input id="p-notify" type="number" min="10" max="90" required />
+            </label>
+            <label>
+              Auto-Contain Threshold (0–100)
+              <input id="p-contain" type="number" min="40" max="100" required />
+            </label>
+            <label>
+              High Entropy Alert Threshold (5.5–8.0)
+              <input id="p-entropy" type="number" step="0.1" min="5.5" max="8.0" required />
+            </label>
+            <label>
+              Ransomware Burst Limit (files / window)
+              <input id="p-burst" type="number" min="3" max="100" required />
+            </label>
+            <label class="full-width">
+              Watched Directories (one per line)
+              <textarea id="p-dirs" rows="4"></textarea>
+            </label>
+            <label class="checkbox-row full-width">
+              <input id="p-autocontain" type="checkbox" />
+              <span>Automatically quarantine confirmed threats via Ective Shield</span>
+            </label>
+            <div class="full-width">
+              <button type="submit" class="btn btn-primary">SAVE POLICY</button>
+              <span id="policy-feedback" class="feedback inline"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
